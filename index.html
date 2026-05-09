@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random String Generator - 12 Characters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-badge">
+                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                <span>Công cụ tạo chuỗi</span>
+            </div>
+            <h1 class="title">Random String Generator</h1>
+            <p class="subtitle">Tạo chuỗi ký tự ngẫu nhiên 12 ký tự (Số + Chữ hoa) nhanh chóng và dễ dàng</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Tạo chuỗi mới</h2>
+                <p class="panel-desc">Chọn phương thức tạo chuỗi phù hợp với nhu cầu của bạn</p>
+            </div>
+
+            <div class="control-grid">
+                <!-- Tạo 1 chuỗi -->
+                <div class="control-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Tạo đơn lẻ</h3>
+                    <p class="card-desc">Tạo một chuỗi ngẫu nhiên</p>
+                    <button id="generateOne" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        Tạo ngay
+                    </button>
+                </div>
+
+                <!-- Tạo nhiều chuỗi -->
+                <div class="control-card">
+                    <div class="card-icon secondary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Tạo hàng loạt</h3>
+                    <p class="card-desc">Tạo nhiều chuỗi cùng lúc</p>
+                    <div class="input-wrapper">
+                        <input 
+                            type="number" 
+                            id="quantity" 
+                            class="input-field" 
+                            placeholder="Số lượng (1-500)"
+                            min="1"
+                            max="500"
+                            value="10"
+                        >
+                    </div>
+                    <button id="generateMultiple" class="btn btn-secondary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                        Tạo danh sách
+                    </button>
+                </div>
+
+                <!-- Xóa danh sách -->
+                <div class="control-card">
+                    <div class="card-icon danger">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Xóa dữ liệu</h3>
+                    <p class="card-desc">Xóa toàn bộ danh sách</p>
+                    <button id="clearAll" class="btn btn-danger">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        Xóa tất cả
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Tổng số chuỗi:</span>
+                <span id="totalCount" class="stat-value">0</span>
+            </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="results-section">
+            <div class="results-header">
+                <h2 class="results-title">Danh sách chuỗi đã tạo</h2>
+                <div class="results-stats">
+                    <div class="stat-badge">
+                        <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span id="totalCount" class="stat-number">0</span>
+                        <span class="stat-text">chuỗi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="empty-title">Chưa có chuỗi nào</h3>
+                <p class="empty-desc">Hãy tạo chuỗi đầu tiên của bạn bằng cách nhấn nút "Tạo ngay" ở trên</p>
+            </div>
+
+            <div id="tableContainer" class="table-container" style="display: none;">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th class="col-index">STT</th>
+                            <th class="col-string">Chuỗi ký tự</th>
+                            <th class="col-action">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <!-- Results will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage"></span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-brand">nqzkhoi technology</p>
+                <p class="footer-contact">
+                    <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    nguyenminhkhoi.booking@gmail.com
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
